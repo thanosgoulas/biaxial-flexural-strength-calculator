@@ -1,0 +1,11 @@
+{
+  "name": "biaxial-strength-calculator-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Windows wrapper (Neutralinojs) for the Biaxial Flexural Strength Calculator v1.0",
+  "author": "Dr Thanos Goulas <thanosgoulas@outlook.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@neutralinojs/neu": "11.8.0"
+  }
+}

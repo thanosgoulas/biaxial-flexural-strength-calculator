@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/shadcn-tailwind.css";
+@import "./themes.css";
+@import "katex/dist/katex.min.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Layout breakpoints follow the text size: larger text gets the layout of a narrower window, so nothing is squeezed.
+   lib/settings.ts writes the active ones into <html data-bp="sm md lg xl 2xl">. */
+@theme {
+  --breakpoint-*: initial;
+}
+@custom-variant sm (&:where([data-bp~="sm"] *));
+@custom-variant md (&:where([data-bp~="md"] *));
+@custom-variant lg (&:where([data-bp~="lg"] *));
+@custom-variant xl (&:where([data-bp~="xl"] *));
+@custom-variant 2xl (&:where([data-bp~="2xl"] *));
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --destructive-foreground: var(--color-red-700);
+  --success: var(--color-emerald-600);
+  --success-foreground: var(--color-emerald-900);
+  --info: var(--color-sky-600);
+  --info-foreground: var(--color-sky-900);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-900);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
+  --canvas: oklch(0.975 0.002 264);
+  --font-size-base: 15px;
+  --primary-text: var(--primary);
+}
+/* in dark mode the accent colour is too dark for text and data points: use its lighter shade */
+.dark[data-accent] {
+  --primary-text: var(--chart-1);
+}
+[data-accent]:not(.dark) {
+  --primary-text: var(--primary);
+}
+.dark {
+  --destructive-foreground: var(--color-red-300);
+  --success-foreground: var(--color-emerald-300);
+  --info-foreground: var(--color-sky-300);
+  --warning-foreground: var(--color-amber-300);
+  --invert: var(--color-zinc-50);
+  --invert-foreground: var(--color-zinc-900);
+  --canvas: oklch(0.17 0.004 286);
+}
+
+[data-size="small"] { --font-size-base: 13.5px; }
+[data-size="normal"] { --font-size-base: 15px; }
+[data-size="large"] { --font-size-base: 17px; }
+[data-size="xlarge"] { --font-size-base: 19px; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: var(--font-size-base);
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11";
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bg-canvas {
+  background-color: var(--canvas);
+}
+
+.katex {
+  font-size: 1.08em;
+}
+.katex-display {
+  margin: 0.4em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
