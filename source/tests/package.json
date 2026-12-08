@@ -1,0 +1,9 @@
+{
+  "name": "biaxial-strength-calculator-tests",
+  "private": true,
+  "description": "Test helpers (accessibility scanner, TypeScript runner for the CSV file checks)",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "tsx": "4.23.15"
+  }
+}

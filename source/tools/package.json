@@ -1,0 +1,15 @@
+{
+  "name": "biaxial-strength-calculator-tools",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Build script for the Windows release",
+  "scripts": {
+    "build:windows": "node build-windows.mjs"
+  },
+  "devDependencies": {
+    "resedit": "3.1.1",
+    "pe-library": "2.0.3"
+  }
+}
