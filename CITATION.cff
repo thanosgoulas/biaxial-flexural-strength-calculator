@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "Biaxial Flexural Strength Calculator"
+abstract: "A Windows application for calculating the biaxial flexural strength of ceramic disc specimens with the closed-form stress solutions for ring-on-ring (ASTM C1499), piston-on-three-balls (ISO 6872) and ball-on-three-balls (B3B) tests, with two-parameter Weibull analysis by maximum likelihood estimation."
+type: software
+authors:
+  - family-names: Goulas
+    given-names: Athanasios
+    alias: Thanos
+    email: thanosgoulas@outlook.com
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/thanosgoulas/biaxial-flexural-strength-calculator"
+keywords:
+  - ceramics
+  - biaxial flexural strength
+  - ring-on-ring
+  - piston-on-three-balls
+  - ball-on-three-balls
+  - ASTM C1499
+  - ISO 6872
+  - Weibull statistics
