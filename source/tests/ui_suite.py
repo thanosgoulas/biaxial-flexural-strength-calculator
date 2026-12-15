@@ -191,6 +191,13 @@ async def main():
 
         # copy
         await pg.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        sc = await pg.evaluate("""() => { const v = document.querySelector('[data-slot=data-grid-scroll-area] [data-slot=scroll-area-viewport]');
+            const t = document.querySelector('[data-slot=data-grid-scrollbar-thumb]'); const r0 = { h: v.clientHeight, sh: v.scrollHeight, thumb: t ? t.getBoundingClientRect().height : 0 };
+            v.scrollTop = v.scrollHeight; return r0 }""")
+        await pg.wait_for_timeout(250)
+        last_ok = await pg.evaluate("""() => { const v = document.querySelector('[data-slot=data-grid-scroll-area] [data-slot=scroll-area-viewport]');
+            const last = [...v.querySelectorAll('tbody tr')].at(-1).getBoundingClientRect(); const box = v.getBoundingClientRect(); const ok = last.bottom <= box.bottom + 1 && last.top >= box.top; v.scrollTop = 0; return ok }""")
+        rec("30 specimens: the table scrolls in its own box with a visible scroll bar, and the last specimen can be reached", sc["h"] < sc["sh"] and sc["h"] <= 600 and sc["thumb"] > 20 and last_ok, str(sc))
         async def copy_item(name):
             await esc_menus(pg)
             await pg.get_by_role("button", name="Copy", exact=True).click()
@@ -263,6 +270,11 @@ async def main():
         except Exception:
             pass
         rec("loads can be edited too (decimal comma accepted)", await fc.input_value() == "1000.50", await fc.input_value())
+        await fc.click(); await pg.wait_for_timeout(100); await pg.keyboard.type("10"); await pg.wait_for_timeout(800); await pg.keyboard.type("05")
+        rec("pausing while typing in a cell doesn't lose what was typed (10, pause, 05 → 1005)", await fc.input_value() == "1005", await fc.input_value())
+        await pg.keyboard.press("Enter"); await pg.wait_for_timeout(300)
+        await fc.click(); await pg.keyboard.type("1000,5"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(400)
+        rec("Enter right after typing leaves the cell (the cursor isn't pulled back)", await pg.evaluate("document.activeElement.dataset.cell") != "force_N-2" and await fc.input_value() == "1000.50", await fc.input_value())
 
         # remove one row
         await pg.get_by_role("button", name="Remove specimen 1", exact=True).click(); await pg.wait_for_timeout(150)
@@ -374,6 +386,7 @@ async def main():
         await pg.get_by_role("radio", name=re.compile("Piston")).focus()
         await pg.keyboard.press("ArrowRight")
         rec("method cards work with arrow keys", await pg.get_by_role("radio", name=re.compile("Ring")).get_attribute("aria-checked") == "true")
+        await pg.wait_for_timeout(150)  # the newly chosen card takes the cursor on the next screen refresh
         await pg.keyboard.press("Tab")
         rec("Tab moves from the method switch to the first input", await pg.evaluate("document.activeElement.id === 'field-F'"))
         await pg.locator("#field-F").focus()

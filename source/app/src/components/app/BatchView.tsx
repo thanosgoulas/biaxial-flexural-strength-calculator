@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useTable, type ColumnDef, type SortingState } from "@tanstack/react-table"
 import { CartesianGrid, ComposedChart, Line, Scatter, XAxis, YAxis, Label as AxisLabel } from "recharts"
@@ -361,7 +361,7 @@ export function BatchView() {
               tableLayout={{ dense: true, headerSticky: true, headerBackground: true, rowBorder: true, width: "fixed" }}
             >
               <DataGridContainer className="rounded-none border-x-0 border-b-0">
-                <DataGridScrollArea className="max-h-[min(58vh,600px)]">
+                <DataGridScrollArea className="[--data-grid-scrollbar-size:0.75rem] [&_[data-slot=scroll-area-viewport]]:max-h-[min(58vh,600px)]">
                   <DataGridTable />
                 </DataGridScrollArea>
               </DataGridContainer>
@@ -457,6 +457,17 @@ function NumCell({ row, field }: { row: BatchRow & { idx: number }; field: "forc
   const value = row[field]
   const [text, setText] = useState<string | null>(null) // null = not editing
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const selectNext = useRef(false)
+  // On entering a cell, select its value as soon as the editable text is shown (same moment, before any
+  // keystroke can arrive), so typing replaces it. A delayed select swallowed quick typing or pulled the
+  // cursor back after Enter.
+  useLayoutEffect(() => {
+    if (selectNext.current && text !== null && document.activeElement === inputRef.current) {
+      inputRef.current?.select()
+      selectNext.current = false
+    }
+  }, [text])
   const parsed = text === null ? null : parseNumber(text)
   const recalcError = useRef<string | null>(null)
 
@@ -494,11 +505,13 @@ function NumCell({ row, field }: { row: BatchRow & { idx: number }; field: "forc
       data-cell={`${field}-${row.idx}`}
       value={text ?? pyFixed(value, 2)}
       aria-invalid={parsed?.kind === "bad" || undefined}
-      onFocus={(e) => {
+      ref={inputRef}
+      onFocus={() => {
+        selectNext.current = true
         setText(String(value))
-        requestAnimationFrame(() => e.target.select())
       }}
       onChange={(e) => {
+        selectNext.current = false
         setText(e.target.value)
         schedule(e.target.value)
       }}

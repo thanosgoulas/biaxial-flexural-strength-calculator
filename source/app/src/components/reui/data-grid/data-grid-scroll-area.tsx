@@ -46,7 +46,7 @@ const SCROLLBAR_CLASSNAME =
 // The ::before reaches the track's outer edge, so the whole track thickness
 // grabs the thumb rather than only its painted 7px.
 const SCROLLBAR_THUMB_CLASSNAME =
-  "bg-border rounded-full relative flex-1 before:absolute before:-inset-0.5"
+  "bg-muted-foreground/55 hover:bg-muted-foreground/80 rounded-full relative flex-1 before:absolute before:-inset-0.5"
 
 type DataGridScrollAreaOrientation = "horizontal" | "vertical" | "both"
 
@@ -530,12 +530,14 @@ function DataGridScrollArea({
             className="pointer-events-none absolute inset-e-px top-(--data-grid-scrollbar-header-height) z-20 h-(--data-grid-scrollbar-track-height)"
           >
             <div
-              className="pointer-events-auto relative h-full w-[var(--data-grid-scrollbar-size,0.625rem)] touch-none p-px"
+              data-slot="data-grid-scrollbar-track"
+              className="bg-muted/70 pointer-events-auto relative h-full w-[var(--data-grid-scrollbar-size,0.625rem)] touch-none rounded-full p-px"
               onPointerDown={handleTrackPointerDown}
             >
               <div
+                data-slot="data-grid-scrollbar-thumb"
                 className={cn(
-                  "bg-border absolute end-px w-[calc(var(--data-grid-scrollbar-size,0.625rem)-0.1875rem)]",
+                  "bg-muted-foreground/55 hover:bg-muted-foreground/80 active:bg-muted-foreground/90 absolute end-px w-[calc(var(--data-grid-scrollbar-size,0.625rem)-0.1875rem)] cursor-grab active:cursor-grabbing",
                   "top-(--data-grid-scrollbar-thumb-top) h-(--data-grid-scrollbar-thumb-height)",
                   "rounded-full before:absolute before:-inset-0.5"
                 )}
