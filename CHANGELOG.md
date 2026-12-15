@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — 2026-12-06
+## 1.0 — 2026-12-15
 
 First release as a standalone Windows application (a ~6 MB `.exe`, no installation, no Python). It replaces an earlier Python/tkinter script, kept in `source/legacy/`.
 

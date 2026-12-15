@@ -1,5 +1,7 @@
 # Biaxial Flexural Strength Calculator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218583.svg)](https://doi.org/10.5281/zenodo.25218583)
+
 A Windows application for the biaxial flexural strength of ceramic disc specimens, ring-on-ring (ASTM C1499), piston-on-three-balls (ISO 6872) and ball-on-three-balls (B3B), with two-parameter Weibull analysis.
 
 **Version 1.0** · Windows · Dr Thanos Goulas
@@ -28,7 +30,7 @@ The calculations are unchanged from the earlier Python version (verified on 100,
 
 ## Citation
 
-> Goulas, A. (2026). *Biaxial Flexural Strength Calculator* (Version 1.0) [Computer software]. https://github.com/thanosgoulas/biaxial-flexural-strength-calculator
+> Goulas, A. (2026). *Biaxial Flexural Strength Calculator* (Version 1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25218583
 
 GitHub's **Cite this repository** button uses [CITATION.cff](CITATION.cff).
 

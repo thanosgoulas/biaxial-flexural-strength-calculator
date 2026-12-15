@@ -8,9 +8,11 @@ authors:
     given-names: Athanasios
     alias: Thanos
     email: thanosgoulas@outlook.com
-version: "1.0.0"
-date-released: "2026-12-06"
+version: "1.0"
+doi: "10.5281/zenodo.25218583"
+date-released: "2026-12-15"
 license: MIT
+url: "https://doi.org/10.5281/zenodo.25218583"
 repository-code: "https://github.com/thanosgoulas/biaxial-flexural-strength-calculator"
 keywords:
   - ceramics
